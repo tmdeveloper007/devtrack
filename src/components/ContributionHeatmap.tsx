@@ -7,6 +7,7 @@ import { getContributionInsights } from "@/lib/contribution-insights";
 import { Calendar, TrendingUp, Zap, Clock, Award, BarChart2, Filter } from "lucide-react";
 import { useAccount } from "@/components/AccountContext";
 import { SkeletonBlock } from "./WidgetSkeleton";
+import EmptyState from "./EmptyState";
 
 interface ContributionHeatmapProps {
   days?: number;
@@ -635,6 +636,12 @@ export default function ContributionHeatmap({
         <div className="flex h-[180px] items-center rounded-lg border border-[var(--destructive)]/30 bg-[var(--destructive)]/10 px-4">
           <p className="text-sm text-[var(--destructive)]">{error} Please try refreshing.</p>
         </div>
+      ) : commits.length === 0 ? (
+        <EmptyState
+          icon="📅"
+          title="No commits in this range"
+          description="Try expanding the date range or check your connected GitHub account."
+        />
       ) : (
         <>
           <div
